@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semua Lapangan - Padel Go</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-table-tennis"></i>
+                    <span>Padel Go</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#home" class="nav-link">Beranda</a></li>
+                    <li><a href="#venues" class="nav-link">Tempat</a></li>
+                    <li><a href="index.html#payment" class="nav-link">Pembayaran</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Kontak</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Venues Section -->
+    <section id="venues" class="venues all-venues">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Beranda</a> / <span>Semua Lapangan</span>
+            </div>
+            <h1 class="section-title">Semua Lapangan Padel</h1>
+            <div class="venues-grid" id="venuesGrid">
+                <!-- Venue cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Venue Details -->
+    <div id="venueModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody">
+                <!-- Modal content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Padel Go. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load all venues when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            displayAllVenues();
+        });
+
+        function displayAllVenues() {
+            const venuesGrid = document.getElementById('venuesGrid');
+            venuesGrid.innerHTML = '';
+            
+            venuesData.forEach(venue => {
+                const venueCard = document.createElement('div');
+                venueCard.className = 'venue-card';
+                venueCard.innerHTML = `
+                    <img src="${venue.image}" alt="${venue.name}" class="venue-image">
+                    <div class="venue-content">
+                        <h3 class="venue-name">${venue.name}</h3>
+                        <div class="venue-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${venue.hours}</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${venue.address}</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-phone"></i>
+                                <span>${venue.contact}</span>
+                            </div>
+                        </div>
+                        <div class="venue-price">
+                            <div class="price-label">Harga Lapangan</div>
+                            <div class="price-amount">${venue.courtPrice}</div>
+                        </div>
+                        <button class="btn btn-book" onclick="openModal(${venue.id})">
+                            Lihat Detail & Booking
+                        </button>
+                    </div>
+                `;
+                venuesGrid.appendChild(venueCard);
+            });
+        }
+    </script>
+</body>
+</html>

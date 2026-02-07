@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padel Go - Booking Lapangan Padel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-table-tennis"></i>
+                    <span>Padel Go</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Beranda</a></li>
+                    <li><a href="#venues" class="nav-link">Tempat</a></li>
+                    <li><a href="#payment" class="nav-link">Pembayaran</a></li>
+                    <li><a href="#contact" class="nav-link">Kontak</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title">Booking Lapangan Padel Jadi Mudah</h1>
+            <p class="hero-subtitle">Temukan lapangan padel terbaik di sekitar Anda dan booking dengan cepat</p>
+            <a href="#venues" class="btn btn-primary">Lihat Lapangan</a>
+        </div>
+    </section>
+
+    <!-- Venues Section -->
+    <section id="venues" class="venues">
+        <div class="container">
+            <h2 class="section-title">Lapangan Tersedia</h2>
+            <div class="venues-grid" id="venuesGrid">
+                <!-- Venue cards will be dynamically inserted here -->
+            </div>
+            <div class="see-more-container">
+                <a href="lapangan.html" class="btn btn-secondary">Lihat Semua Lapangan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Info Section -->
+    <section id="payment" class="payment-info">
+        <div class="container">
+            <h2 class="section-title">Sistem Pembayaran</h2>
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>QRIS / Transfer</h3>
+                    <div class="payment-details">
+                        <p class="payment-fee">Biaya Transaksi: <strong>1%</strong></p>
+                        <p class="payment-fee">Biaya Aplikasi: <strong>2%</strong></p>
+                        <p class="total-fee">Total Biaya: <strong>3%</strong></p>
+                    </div>
+                    <div class="payment-features">
+                        <p><i class="fas fa-check"></i> Bayar Langsung Online</p>
+                        <p><i class="fas fa-check"></i> Konfirmasi Otomatis</p>
+                        <p><i class="fas fa-check"></i> Aman & Terpercaya</p>
+                    </div>
+                </div>
+
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Pembayaran di Tempat</h3>
+                    <div class="payment-details">
+                        <p class="payment-fee">Biaya Transaksi: <strong>0%</strong></p>
+                        <p class="payment-fee">Biaya Aplikasi: <strong>2%</strong></p>
+                        <p class="total-fee">Total Biaya: <strong>2%</strong></p>
+                    </div>
+                    <div class="payment-features">
+                        <p><i class="fas fa-check"></i> Bayar Saat Datang</p>
+                        <p><i class="fas fa-check"></i> Lebih Hemat</p>
+                        <p><i class="fas fa-check"></i> Fleksibel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@padelgo.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telepon</h4>
+                            <p>+62 812-3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jakarta, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Venue Details -->
+    <div id="venueModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody">
+                <!-- Modal content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Padel Go. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
